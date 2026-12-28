@@ -1,4 +1,4 @@
-const API_BASE = import.meta.env.VITE_API_URL || '/api'
+const API_BASE = import.meta.env.VITE_API_URL || ''
 
 async function request(path, options = {}) {
   const res = await fetch(`${API_BASE}${path}`, {
@@ -21,7 +21,7 @@ async function request(path, options = {}) {
 export const api = {
   health: () => request('/health'),
   getStudents: () => request('/students'),
-  createStudent: (data) =>
+  
     request('/students', { method: 'POST', body: JSON.stringify(data) }),
   getStudentApplications: (studentId) =>
     request(`/students/${studentId}/applications`),
@@ -40,3 +40,4 @@ export const api = {
   adminSummary: () => request('/admin/summary'),
   auditBlindness: () => request('/audit/blindness'),
 }
+createStudent: (data) =>
