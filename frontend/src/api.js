@@ -21,7 +21,7 @@ async function request(path, options = {}) {
 export const api = {
   health: () => request('/health'),
   getStudents: () => request('/students'),
-  
+  createStudent: (data) =>
     request('/students', { method: 'POST', body: JSON.stringify(data) }),
   getStudentApplications: (studentId) =>
     request(`/students/${studentId}/applications`),
