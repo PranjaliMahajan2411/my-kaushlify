@@ -40,4 +40,3 @@ export const api = {
   adminSummary: () => request('/admin/summary'),
   auditBlindness: () => request('/audit/blindness'),
 }
-createStudent: (data) =>
